@@ -1,0 +1,32 @@
+{
+  "accroche": "Quand la nuit revient, ce ne sont pas les légendes qui sauvent le monde.",
+  "cartes": [
+    { "titre": "Patch notes", "grand": "PATCH 1.0", "page": "patchs" },
+    { "titre": "Candidature staff", "grand": "", "page": "candidatures" },
+    { "titre": "Lore Hokai", "grand": "", "page": "lore" }
+  ],
+  "patchs": [
+    {
+      "titre": "Launcher HOKAI",
+      "date": "13/12/2026",
+      "resume": "Sortie du launcher officiel",
+      "details": [
+        "Connexion avec ton compte Steam.",
+        "État du serveur en direct et bouton Jouer.",
+        "Règlement, lore, boutique, candidatures et tickets au même endroit.",
+        "Mises à jour automatiques du launcher."
+      ]
+    },
+    {
+      "titre": "DailyLog",
+      "date": "12/12/2026",
+      "resume": "Sorts : ajouts et ajustements",
+      "details": [
+        "Nouveau sort : Tornade dorée.",
+        "Météore ardent : passage du violet au rouge et ajustements.",
+        "Nouveau sort : Flèche de feu.",
+        "Arbre de guérison : saule pleureur, herbe et fleurs."
+      ]
+    }
+  ]
+}
