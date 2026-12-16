@@ -15,7 +15,7 @@ Le launcher se met à jour tout seul.
 ---
 ## Développement
 
-Code source du launcher (Electron 37), récupéré à l'identique de la version 1.0.0.
+Code source du launcher (Electron 45), récupéré à l'identique de la version 1.0.0.
 
 ```
 npm install        # une seule fois

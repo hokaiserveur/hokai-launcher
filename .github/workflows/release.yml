@@ -21,6 +21,17 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Compilation (sans publier)
+        run: npx electron-builder --win --publish never
+      - name: Test de demarrage (le launcher doit tourner 20 s sans planter)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist\win-unpacked\HOKAI Launcher.exe" -PassThru
+          Start-Sleep -Seconds 20
+          if ($p.HasExited) { Write-Error "Le launcher s'est ferme tout seul (code $($p.ExitCode))"; exit 1 }
+          Stop-Process -Id $p.Id -Force
+          Get-Process | Where-Object { $_.Path -like "*win-unpacked*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+          Write-Host "Demarrage OK"
       - name: Remise a zero des releases (uniquement si le fichier .github/remise_a_zero existe)
         if: hashFiles('.github/remise_a_zero') != ''
         shell: bash
@@ -36,9 +47,14 @@ jobs:
         run: |
           V="v$(node -p "require('./package.json').version")"
           gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --title "HOKAI Launcher ${V#v}" --notes "Mise a jour du launcher HOKAI." --target "$GITHUB_SHA"
-      - run: npx electron-builder --win --publish always
+      - name: Publication dans la release
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          cd dist
+          gh release upload "$V" HOKAI-Launcher-Setup-*.exe HOKAI-Launcher-Setup-*.exe.blockmap latest.yml --clobber
       - name: Nettoyage des releases en double (garde celle qui contient l'installateur)
         shell: bash
         env:
