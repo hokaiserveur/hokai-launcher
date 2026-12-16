@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.steamstatic.com https://steamcdn-a.akamaihd.net; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>HOKAI Launcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- barre de fenêtre -->
+  <div class="barre">
+    <button class="barre-btn" data-fenetre="reduire" aria-label="Réduire"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+    <button class="barre-btn" data-fenetre="agrandir" aria-label="Agrandir"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7"/></svg></button>
+    <button class="barre-btn fermer" data-fenetre="fermer" aria-label="Fermer"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
+  </div>
+
+  <!-- ================= CONNEXION ================= -->
+  <section class="ecran connexion" id="ecran-connexion">
+    <div class="connexion-gauche">
+      <div class="connexion-boite">
+        <img class="connexion-logo" src="assets/logo.png" alt="HOKAI">
+        <p class="connexion-texte">Connecte-toi avec ton compte Steam pour accéder au launcher.</p>
+        <button class="btn-steam" id="btn-steam">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M11.98 0C5.67 0 .5 4.87.02 11.06l6.44 2.66a3.4 3.4 0 0 1 2.1-.6l2.87-4.15v-.06a4.53 4.53 0 1 1 4.53 4.53h-.1l-4.08 2.92c0 .05.01.1.01.16a3.4 3.4 0 0 1-6.75.56L.43 15.17A12 12 0 1 0 11.98 0zM7.54 18.21l-1.48-.61a2.55 2.55 0 1 0 1.4-3.47l1.52.63a1.88 1.88 0 1 1-1.44 3.45zm11.4-9.27a3.02 3.02 0 1 0-6.04 0 3.02 3.02 0 0 0 6.04 0zm-5.28 0a2.27 2.27 0 1 1 4.54 0 2.27 2.27 0 0 1-4.54 0z"/></svg>
+          <span>Se connecter avec Steam</span>
+        </button>
+        <label class="case"><input type="checkbox" id="se-souvenir" checked><span></span> Se souvenir de moi</label>
+        <p class="connexion-erreur" id="connexion-erreur" role="alert"></p>
+      </div>
+      <p class="connexion-bas">Pas encore Garry's Mod ? <a href="https://store.steampowered.com/app/4000/" data-externe>Le trouver sur Steam</a></p>
+      <span class="pastille-langue">🌐 FR</span>
+    </div>
+    <div class="connexion-droite"><div class="connexion-art"></div></div>
+    <span class="pastille-version" data-version></span>
+  </section>
+
+  <!-- ================= APPLICATION ================= -->
+  <section class="ecran app" id="ecran-app" hidden>
+    <aside class="cote">
+      <div class="profil">
+        <div class="profil-haut">
+          <div class="profil-nom"><span data-nom>Joueur</span><svg class="badge-verifie" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 23l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.3z"/><path fill="#0f0b17" d="M10.6 15.6l-3.3-3.3 1.4-1.4 1.9 1.9 4.7-4.7 1.4 1.4z"/></svg></div>
+          <div class="profil-icones">
+            <button class="icone-btn" id="btn-cloche" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg><i class="point" id="point-cloche" hidden></i></button>
+            <button class="icone-btn" id="btn-reglages" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+          </div>
+        </div>
+        <div class="profil-bas"><span class="profil-role">Joueur</span><span class="profil-steamid" data-steamid title="Ton SteamID64"></span></div>
+        <div class="menu-reglages" id="menu-reglages" hidden>
+          <button data-action="maj-verifier">Vérifier les mises à jour</button>
+          <button data-action="contenu">Contenu du serveur (Steam)</button>
+          <button data-action="deconnexion" class="danger">Se déconnecter</button>
+        </div>
+        <div class="menu-reglages menu-notifs" id="menu-notifs" hidden>
+          <p class="vide" id="notifs-vide">Aucune notification.</p>
+          <button id="notif-maj" hidden></button>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a data-page="accueil" class="actif"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+        <a data-page="boutique"><svg viewBox="0 0 24 24"><path d="M12 2c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3 1-5 1-7.5z"/></svg>Boutique</a>
+        <a data-page="suivis"><svg viewBox="0 0 24 24"><path d="M6 3h9a3 3 0 0 1 3 3v15H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm12 0h1a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-1z"/></svg>Suivis</a>
+        <a data-page="reglement"><svg viewBox="0 0 24 24"><path d="M2 5c3-1 6-1 9 1v15c-3-2-6-2-9-1zm20 0c-3-1-6-1-9 1v15c3-2 6-2 9-1z"/></svg>Règlement</a>
+        <a data-page="lore"><svg viewBox="0 0 24 24"><path d="M20 3c-6 0-11 5-12 12l-2 2v4h4l2-2c7-1 12-6 12-12V3zM4 21l5-5"/></svg>Lore</a>
+        <a data-page="candidatures"><svg viewBox="0 0 24 24"><path d="M12 3L1 8l11 5 9-4.1V15h2V8zM5 11.2V16c2 2 4.5 3 7 3s5-1 7-3v-4.8L12 14.5z"/></svg>Candidatures</a>
+        <a data-page="patchs"><svg viewBox="0 0 24 24"><path d="M14.6 3.4l6 6-11.2 11.2-6-6zM9 9l1.5 1.5M12 12l1.5 1.5M11 7l1 1M7 11l1 1"/></svg>Patch Notes</a>
+        <a data-page="tickets"><svg viewBox="0 0 24 24"><path d="M4 4h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm16 4h1a1 1 0 0 1 1 1v11l-3-3h-6"/></svg>Tickets</a>
+      </nav>
+    </aside>
+
+    <main class="contenu">
+      <div class="avatar-coin"><img data-avatar alt=""><i></i></div>
+
+      <!-- ACCUEIL -->
+      <section class="page accueil actif" data-page-id="accueil">
+        <div class="accueil-fond"></div>
+        <div class="accueil-corps">
+          <img class="accueil-logo" src="assets/logo.png" alt="HOKAI">
+          <p class="accueil-accroche" data-accroche></p>
+          <div class="accueil-actions">
+            <button class="btn-principal" id="btn-principal">
+              <svg viewBox="0 0 24 24" class="ico-jouer"><path d="M7 4l13 8-13 8z"/></svg>
+              <svg viewBox="0 0 24 24" class="ico-maj"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 17v3h16v-3"/></svg>
+              <span data-texte-principal>Jouer</span>
+            </button>
+            <div class="progression" id="progression" hidden><span></span></div>
+          </div>
+          <div class="etat-serveur" id="etat-serveur"><i></i><span>Connexion au serveur…</span></div>
+        </div>
+        <div class="cartes-accueil" id="cartes-accueil"></div>
+      </section>
+
+      <!-- BOUTIQUE -->
+      <section class="page" data-page-id="boutique">
+        <header class="titre-page"><span class="titre-ico"><svg viewBox="0 0 24 24"><path d="M12 2c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3 1-5 1-7.5z"/></svg></span><div><h1>La <em>boutique</em></h1><p>Les Kaï sont la monnaie de soutien du serveur. 100 Kaï = 1 €.</p></div></header>
+        <div class="grille quatre">
+          <article class="carte pack"><span class="pack-nom">Pack découverte</span><strong>500 <small>Kaï</small></strong><p>Pour commencer et soutenir le serveur.</p><b>5 €</b><button class="btn-sec" data-discord>Acheter</button></article>
+          <article class="carte pack vedette"><span class="pack-badge">Populaire</span><span class="pack-nom">Pack populaire</span><strong>1 000 <small>Kaï</small></strong><p>Le meilleur rapport pour la plupart des joueurs.</p><b>10 €</b><button class="btn-bleu" data-discord>Acheter</button></article>
+          <article class="carte pack"><span class="pack-nom">Pack avancé</span><strong>2 500 <small>Kaï</small></strong><p>Pour les joueurs actifs qui veulent aller loin.</p><b>25 €</b><button class="btn-sec" data-discord>Acheter</button></article>
+          <article class="carte pack"><span class="pack-nom">Pack premium</span><strong>5 000 <small>Kaï</small></strong><p>Un gros soutien pour faire vivre Hokai.</p><b>50 €</b><button class="btn-sec" data-discord>Acheter</button></article>
+        </div>
+        <p class="note">Les achats se font sur le Discord : ouvre un ticket « Boutique » avec ton pseudo en jeu et ton SteamID (<span data-steamid></span>).</p>
+      </section>
+
+      <!-- SUIVIS -->
+      <section class="page" data-page-id="suivis">
+        <header class="titre-page"><span class="titre-ico"><svg viewBox="0 0 24 24"><path d="M6 3h9a3 3 0 0 1 3 3v15H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm12 0h1a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-1z"/></svg></span><div><h1>Mes <em>Suivis</em></h1><p>Suis ta progression RP et échange avec ton MJ référent.</p></div>
+          <div class="titre-droite"><span class="pastille">ACTIF <i></i> 0/2</span><button class="btn-contour" data-discord>+ Nouveau suivi</button></div></header>
+        <div class="vide-centre">
+          <div class="vide-ico"><svg viewBox="0 0 24 24"><path d="M6 3h9a3 3 0 0 1 3 3v15H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm12 0h1a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-1z"/></svg></div>
+          <h3>Aucun suivi</h3><p>Tu n'as pas encore ouvert de suivi</p>
+          <button class="btn-bleu" data-discord>Ouvrir un suivi</button>
+        </div>
+      </section>
+
+      <!-- RÈGLEMENT -->
+      <section class="page" data-page-id="reglement">
+        <h1 class="grand-titre">Tous les <em>règlements</em></h1>
+        <div class="recherche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="recherche-regle" placeholder="Rechercher une règle (mot-clé, sujet…)"></div>
+        <div class="grille trois" id="cartes-reglement"></div>
+      </section>
+
+      <!-- LORE -->
+      <section class="page" data-page-id="lore">
+        <h1 class="grand-titre">Les différents <em class="lilas">lores</em></h1>
+        <div class="grille quatre" id="cartes-lore"></div>
+      </section>
+
+      <!-- CANDIDATURES -->
+      <section class="page" data-page-id="candidatures">
+        <h1 class="grand-titre">Candidatures</h1>
+        <p class="intro">Choisis une catégorie pour accéder au formulaire correspondant.<br>Les candidatures sont étudiées avec attention, assure-toi de remplir les critères requis avant de postuler.</p>
+        <div class="grille deux">
+          <button class="carte carte-num" data-vers="formulaire"><span class="num">1</span><h3>Candidature Staff</h3><svg class="carte-ill" viewBox="0 0 24 24"><path d="M12 3L1 8l11 5 9-4.1V15h2V8zM5 11.2V16c2 2 4.5 3 7 3s5-1 7-3v-4.8L12 14.5z"/></svg></button>
+          <button class="carte carte-num" data-discord><span class="num">2</span><h3>Candidature : Clan, Lune, Pilier</h3><svg class="carte-ill" viewBox="0 0 24 24"><path d="M7 2c0 6 10 6 10 12s-10 6-10 8M17 2c0 6-10 6-10 12s10 6 10 8M8 6h8M8 18h8M9.5 10h5M9.5 14h5"/></svg></button>
+        </div>
+      </section>
+
+      <!-- FORMULAIRE STAFF -->
+      <section class="page" data-page-id="formulaire">
+        <button class="retour" data-vers="candidatures">← Candidatures</button>
+        <h1 class="grand-titre">Candidature <em>Staff</em></h1>
+        <form class="formulaire carte" id="form-staff">
+          <div class="ligne">
+            <label>Pseudo en jeu<input name="pseudo" required maxlength="40"></label>
+            <label>Pseudo Discord<input name="discord" required maxlength="40"></label>
+          </div>
+          <div class="ligne">
+            <label>Poste souhaité<select name="poste" required><option value="">Choisir…</option><option>Modérateur</option><option>Animateur</option><option>Builder / Mapper</option><option>Développeur</option></select></label>
+            <label>Âge<input name="age" type="number" min="10" max="99" required></label>
+          </div>
+          <label>Disponibilités<input name="dispo" required maxlength="120" placeholder="ex. soirs de semaine + week-end"></label>
+          <label>Ton expérience<textarea name="experience" rows="3" maxlength="900"></textarea></label>
+          <label>Ta motivation<textarea name="motivation" rows="5" required minlength="80" maxlength="1000" placeholder="Au moins quelques lignes."></textarea></label>
+          <label class="case"><input type="checkbox" required><span></span> J'ai lu le règlement et je m'engage à le respecter.</label>
+          <div class="form-bas"><button class="btn-bleu" type="submit">Envoyer ma candidature</button><span class="form-msg" id="form-msg"></span></div>
+        </form>
+      </section>
+
+      <!-- PATCH NOTES -->
+      <section class="page" data-page-id="patchs">
+        <h1 class="titre-geant">NOTES DE PATCH</h1>
+        <div class="grille trois" id="cartes-patchs"></div>
+      </section>
+
+      <!-- TICKETS -->
+      <section class="page" data-page-id="tickets">
+        <header class="titre-page"><span class="titre-ico nu"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/></svg></span><div><h1>Ticket</h1></div></header>
+        <p class="intro">Ouvre un ticket afin de contacter l'équipe.<br>Sélectionne la catégorie correspondant à ta demande pour un traitement plus rapide.</p>
+        <div class="grille deux">
+          <button class="carte carte-num" data-discord><h3>Ouvrir un ticket</h3><svg class="carte-ill" viewBox="0 0 24 24"><path d="M3 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3v-3H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm16 4h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-5a2 2 0 0 1-2-2"/></svg></button>
+          <button class="carte carte-num bleue" data-discord><h3>Mes tickets</h3><p class="sous">Sur le Discord</p><svg class="carte-ill" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/></svg></button>
+        </div>
+      </section>
+
+      <!-- LECTURE (article du règlement, du lore ou d'un patch) -->
+      <section class="page" data-page-id="lecture">
+        <button class="retour" id="lecture-retour">← Retour</button>
+        <article class="lecture carte" id="lecture"></article>
+      </section>
+
+      <div class="toast" id="toast" hidden><div><b id="toast-titre"></b><span id="toast-texte"></span></div><button class="btn-bleu" id="toast-btn"></button><button class="toast-x" id="toast-x" aria-label="Fermer">×</button></div>
+      <span class="pastille-version bas" data-version></span>
+    </main>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

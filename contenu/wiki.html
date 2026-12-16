@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiki — Hokai</title>
+  <meta name="description" content="Règlement, lexique, grades, métiers et lore du serveur Hokai.">
+  <meta name="theme-color" content="#0b0812">
+  <link rel="icon" href="assets/hokai-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Accueil Hokai"><img class="brand-logo" src="assets/hokai-logo-clair.png" alt="HOKAI"></a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="comment-jouer.html">Comment jouer</a>
+        <a class="active" href="wiki.html">Wiki</a>
+        <a href="boutique.html">Boutique</a>
+        <a href="candidature.html">Candidature</a>
+        <a href="https://discord.gg/cakvfVm4En" target="_blank" rel="noreferrer">Discord</a>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-button" href="panier.html" aria-label="Panier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </a>
+        <a class="btn btn-primary btn-small" href="steam://connect/game02.octoheberg.fr:27019" data-launch-gmod>Jouer</a>
+        <button class="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" data-kanji="書">
+      <div class="wrap">
+        <p class="eyebrow">Base de connaissances</p>
+        <h1>Wiki Hokai</h1>
+        <p>Règlement, lexique RP, grades, métiers et histoire du serveur. Utilise la recherche pour trouver une règle en un instant.</p>
+      </div>
+    </section>
+
+    <section class="wrap wiki" id="wiki">
+      <aside class="wiki-sidebar" aria-label="Sommaire du wiki">
+        <input class="wiki-search" type="search" placeholder="Rechercher dans le wiki…" data-wiki-search aria-label="Rechercher dans le wiki">
+        <p class="wiki-label">Sommaire</p>
+        <a class="active" href="#wiki-bienvenue" data-wiki-tab="wiki-bienvenue">Bienvenue</a>
+        <button class="wiki-parent" type="button" data-wiki-parent aria-expanded="false">Règlement</button>
+        <div class="wiki-submenu" hidden>
+          <a href="#wiki-regles" data-wiki-tab="wiki-regles">Règlement RP</a>
+          <a href="#wiki-lexique" data-wiki-tab="wiki-lexique">Lexique</a>
+          <a href="#wiki-grades" data-wiki-tab="wiki-grades">Équivalence de grade</a>
+          <a href="#wiki-capture" data-wiki-tab="wiki-capture">Capture de points</a>
+        </div>
+        <a href="#wiki-commandes" data-wiki-tab="wiki-commandes">Commandes</a>
+        <a href="#wiki-metiers" data-wiki-tab="wiki-metiers">Métiers</a>
+        <a href="#wiki-items" data-wiki-tab="wiki-items">Objets</a>
+        <a href="#wiki-lore" data-wiki-tab="wiki-lore">Lore</a>
+        <a href="#wiki-aide" data-wiki-tab="wiki-aide">Aide</a>
+        <p class="no-result" data-wiki-noresult hidden>Aucun résultat.</p>
+      </aside>
+
+      <div class="wiki-content">
+        <div class="wiki-header">
+          <div>
+            <p class="kicker">Wiki Hokai</p>
+            <h2>Base de connaissances</h2>
+          </div>
+        </div>
+
+        <article class="wiki-article active" id="wiki-bienvenue" data-wiki-page>
+          <h3>Bienvenue sur Hokai</h3>
+          <div>
+            <p>Hokai est un serveur Garry's Mod Roleplay inspire de l'univers Demon Slayer. Cette page sert de wiki simple pour expliquer les bases du serveur.</p>
+            <p>Les informations importantes du serveur sont regroupees ici pour les joueurs.</p>
+          </div>
+        </article>
+
+        <article class="wiki-article" id="wiki-regles" data-wiki-page>
+          <h3>Reglement RP</h3>
+
+          <div class="rules-section">
+            <h4>I. Creation, evolution & factions</h4>
+            <h5>1. Identite de l'avatar</h5>
+            <p>Le patronyme de votre personnage doit parfaitement s'integrer a l'univers du Japon de l'ere Taisho. Sont bannis : les noms repris des protagonistes officiels du manga, les jeux de mots fantaisistes, ainsi que toute allusion au monde politique ou religieux reel.</p>
+
+            <h5>2. Modeles corporels (Skins)</h5>
+            <p>Les apparences de tres petite taille sont inaptes a la violence. Vous ne pouvez pas engager le combat avec ces modeles : leur usage est strictement restreint a la vie civile ou a l'interieur de vos quartiers generaux respectifs. L'administration s'autorise a retirer tout modele juge inadapte.</p>
+
+            <h5>3. Trahison & mutation de faction</h5>
+            <p>La damnation demoniaque est irreversible : un Demon ne pourra jamais racheter son ame pour redevenir humain. A l'inverse, un Pourfendeur peut ceder aux tenebres sur accord ecrit du Responsable RP via un dossier justificatif. Le sang demoniaque calquera ses effets sur votre ancien souffle.</p>
+            <p>Retrogradation appliquee : rangs de base (Faible/Fort) perdent 1 palier ; rangs avances (Puissant/Tres Puissant) en perdent 2.</p>
+
+            <h5>4. Protocoles de reanimation (Releve)</h5>
+            <p>Le processus de releve est gere de maniere entierement automatique par le serveur en fin de combat.</p>
+
+            <h5>5. Disparition du personnage (CK - Character Kill)</h5>
+            <p>Effacement de l'identite RP. Vous gardez vos acces et connaissances globales, mais devez rebatir un nom et une nouvelle trame narrative.</p>
+            <p><strong>Accord requis :</strong> Super-Admin, ou Responsable Serveur si la victime fait partie de l'elite.</p>
+            <p><strong>Declencheurs :</strong> insoumission grave et repetee a la hierarchie, meurtre d'innocents par un guerrier de l'armee, exposition fortuite au soleil ou a la glycine pour une creature de la nuit, fuite d'informations secretes, ou deroute lors d'un rituel de succession mortel.</p>
+
+            <h5>6. Reinitialisation integrale (RPK - Roleplay Kill)</h5>
+            <p>Destruction absolue de toute votre progression. Retour au rang d'Aspirant/Nouveau-ne, perte de la memoire RP et de toutes les autorisations de faction.</p>
+            <p><strong>Accord requis :</strong> Responsable Serveur, ou Fondateur si la victime fait partie de l'elite. En cas d'application temporaire, l'exclusion RP durera 7 jours au maximum.</p>
+            <p><strong>Declencheurs :</strong> trahison majeure, meurtre delibere d'allies, espionnage critique, prononciation du veritable nom du Roi des Demons par l'un de ses sujets, suicide volontaire a la fleur de glycine, intrusion consciente dans la forteresse ennemie, cumul critique de sanctions, ou trepas scenarise lors d'un grand evenement.</p>
+          </div>
+
+          <div class="rules-section">
+            <h4>II. Affrontements & rapports de force</h4>
+            <h5>7. Instinct de survie & echelles de puissance</h5>
+            <p>Hierarchie : Faible -> Fort -> Puissant -> Tres Puissant -> Dangereux -> Tres Dangereux -> Menace Extreme.</p>
+            <ul>
+              <li>1 Fort necessite 2 Faibles.</li>
+              <li>1 Puissant necessite 2 Forts.</li>
+              <li>1 Tres Puissant necessite 2 Puissants.</li>
+              <li>1 Dangereux necessite 2 Tres Puissants.</li>
+              <li>1 Tres Dangereux necessite 2 Dangereux.</li>
+            </ul>
+            <p>L'elite agit en assumant ses propres risques face a plus fort qu'elle. Face au rang ultime "Menace Extreme", le rapport de force n'existe plus pour les soldats standards : la retraite est absolue.</p>
+
+            <h5>8. Tenue martiale</h5>
+            <p>L'usage d'emotes d'animation pendant que les lames croisent le fer est interdit afin de preserver le serieux des combats.</p>
+
+            <h5>9. Soins et pauses tactiques</h5>
+            <p>Traiter ses plaies au coeur de la melee est impossible. Vous devez briser la ligne de mire de vos assaillants et rester introuvable pendant un cycle complet de 3 minutes avant d'entamer une animation de regeneration ou de meditation.</p>
+
+            <h5>10. Retraites et sanctuaires</h5>
+            <p>Fuir un combat en vous refugiant directement dans votre base ou pendant que vous subissez l'alteration d'un sort ennemi constitue une infraction. Un repli vers votre quartier general n'est legitime qu'apres 5 minutes sans encaisser le moindre coup. Pour l'Armee des Pourfendeurs, le recours aux defenses de Glycine equivaut a un retour a la base.</p>
+
+            <h5>11. Deplacements verticaux (Parkour)</h5>
+            <p>Bondir de maniere irrealiste pour atteindre des faites d'arbres ou des toitures inaccessibles aux simples mortels est interdit hors des contextes d'animation supervises par l'equipe.</p>
+          </div>
+
+          <div class="rules-section">
+            <h4>III. Territoires, objectifs & rivalites</h4>
+            <h5>12. Prise d'avant-postes</h5>
+            <p>Un seul combattant suffit pour initier la capture ou contester une zone strategique. Les escouades mobiles et patrouilles ne sont soumises a aucune limite d'effectif.</p>
+            <p>Froler un point de capture dans l'unique but de reinitialiser la progression adverse sans livrer bataille est proscrit. Renforcer un bastion acquis au moyen d'obstacles est autorise, sous reserve de maintenir une voie praticable pour entrer et une autre pour sortir.</p>
+
+            <h5>13. L'honneur des duels singuliers</h5>
+            <p>Un face-a-face legitime exige l'accord prealable et mutuel des deux participants. Toute ingerence tierce devient caduque apres le debut du duel. Si un camp perd loyalement, il lui est interdit de rameuter des allies pour bloquer la recuperation des trophees par le vainqueur.</p>
+
+            <h5>14. Butins de guerre</h5>
+            <p>Recuperer l'armement ou les trophees d'un adversaire tombe ne s'effectue qu'en conclusion d'un duel en un contre un valide, sauf directive contraire d'un superviseur de faction lors d'un raid officiel.</p>
+
+            <h5>15. Entraves et arrangements</h5>
+            <p>Il est interdit de paralyser totalement l'evolution narrative de la faction adverse en bloquant perpetuellement leurs missions. Les arrangements HRP visant a simuler des combats factices pour valider des quetes de capture sont formellement bannis.</p>
+
+            <h5>16. Condamnation d'un secteur</h5>
+            <p>Declarer une zone fermee par simple crainte d'une force ennemie trop imposante est interdit. Seule l'injonction d'un administrateur Super-Admin ou superieur permet de verrouiller l'acces a une region.</p>
+          </div>
+
+          <div class="rules-section">
+            <h4>IV. Mecaniques de jeu & regles materielles</h4>
+            <h5>17. Outil de manipulation (PhysicGun)</h5>
+            <p>Le rayon de capture physique est strictement reserve a l'agencement de vos structures ou au deplacement d'objets inertes. Pointer un autre joueur avec cet outil fera l'objet d'une sanction immediate.</p>
+
+            <h5>18. Economie et capacites</h5>
+            <p>Tout echange monetaire externe au jeu entraine une exclusion definitive. Convertir des gemmes pour booster artificiellement sa reserve d'energie/puissance (PM) est illegal. L'eveil a une competence passive necessite obligatoirement l'approbation du Responsable Serveur.</p>
+
+            <h5>19. Conduite immersive (/me)</h5>
+            <p>Les interactions alterant la condition d'autrui doivent obligatoirement s'inscrire a l'ecrit via la commande textuelle <code>/me</code> afin de laisser une trace concrete de l'action.</p>
+          </div>
+
+          <div class="rules-section">
+            <h4>V. Moderation, audio & civisme</h4>
+            <h5>20. Climat social et respect</h5>
+            <p>Le serveur prone la civilite. Les propos degradants, le harcelement et la toxicite sont intolerables et passibles d'une radiation permanente sans appel. Le contenu pour adultes (NSFW/ERP) est strictement banni.</p>
+
+            <h5>21. Charte de l'assistance (Tickets)</h5>
+            <p>Les requetes laconiques seront ignorees. Tout moderateur a pleine juridiction pour traiter votre dossier. L'outrage, l'interruption ou l'insulte envers un membre du Staff aggravera votre cas. Les contestations de sanctions se font sur les salons textuels prevus a cet effet.</p>
+
+            <h5>22. Debats post-intervention</h5>
+            <p>Lorsqu'un arbitre cloture une requete, le verdict ne doit pas alimenter de polemiques sur le chat public ou generer des tickets redondants. Les provocations ecrites inter-joueurs a l'issue d'une scene RP sont sanctionnees.</p>
+
+            <h5>23. Espace sonore</h5>
+            <p>La diffusion de bruits parasites, les hurlements au microphone ou l'utilisation de logiciels de modification vocale sont interdits. Si votre role RP necessite un timbre particulier ou des bruitages, sollicitez d'abord l'aval de l'equipe moderatrice.</p>
+
+            <h5>24. Espionnage de diffusion (Streamstalk)</h5>
+            <p>Traquer la position ou les intentions d'un joueur en visionnant sa retransmission en direct est puni d'une mise a l'ecart immediate de 2 heures.</p>
+          </div>
+        </article>
+
+        <article class="wiki-article" id="wiki-lexique" data-wiki-page>
+          <h3>Lexique RP</h3>
+          <div class="lexicon-grid">
+            <div class="lexicon-entry">
+              <h4>Fair-Play</h4>
+              <p>Jouer de maniere correcte pour garder une bonne harmonie et une bonne ambiance de jeu.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>Freekill</h4>
+              <p>Tuer une personne sans raison RP valable.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>NLR</h4>
+              <p>New Life Rule. Il est interdit de revenir sur les lieux de sa mort pendant 5 minutes ou de reparticiper a la meme action.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>NoFearRP</h4>
+              <p>Ne pas jouer la peur face a une puissance superieure ou une situation dangereuse.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>MetaGaming</h4>
+              <p>Utiliser en RP des informations obtenues par des moyens HRP, comme un tchat, Discord HRP ou un stream.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>FreePunch</h4>
+              <p>Frapper une personne sans raison RP valable.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>HRP Vocal</h4>
+              <p>Parler oralement hors roleplay. Cela reste tolere au spawn si le serveur l'autorise.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>UseBug</h4>
+              <p>Utiliser un bug, glitch ou probleme du jeu pour obtenir un avantage.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>PropsBoost</h4>
+              <p>Utiliser un props pour monter a un endroit normalement inaccessible.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>Props Fly</h4>
+              <p>Utiliser un props pour voler ou se deplacer dans les airs.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>PropsBlock</h4>
+              <p>Bloquer une zone, une porte, un passage ou un joueur a l'aide d'un props.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>TeamKill</h4>
+              <p>Eliminer un membre de sa faction sans raison RP valable.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>StreamStalk</h4>
+              <p>Espionner un streameur pour obtenir des informations en temps reel et anticiper ses actions.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>NoPainRP</h4>
+              <p>Ne pas simuler la douleur physique ou morale. Si votre personnage est gravement blesse, vous devez jouer la douleur et ralentir l'action.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>PowerGaming</h4>
+              <p>Forcer une action impossible, exageree ou sans laisser de chance de reponse a l'autre joueur.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>ForceRP</h4>
+              <p>Imposer une scene, une consequence ou une action a un joueur sans lui laisser d'alternative RP raisonnable.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>FearRP</h4>
+              <p>Obligation de jouer la peur lorsque votre personnage est menace, domine ou en danger clair.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>FailRP</h4>
+              <p>Action incoherente avec l'univers, la situation ou le comportement logique de votre personnage.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>MassRP</h4>
+              <p>Prendre en compte la population et l'environnement invisible autour de vous, meme si aucun joueur n'est present.</p>
+            </div>
+            <div class="lexicon-entry">
+              <h4>WinRP</h4>
+              <p>Jouer uniquement pour gagner une scene, sans respecter la coherence RP ou le plaisir des autres joueurs.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="wiki-article" id="wiki-grades" data-wiki-page>
+          <h3>Equivalence de grade</h3>
+          <div class="grade-equivalence">
+            <p>Voici les grades selon votre puissance :</p>
+
+            <div class="grade-list">
+              <div><strong>Faible</strong><span>Mizunoto - Mizunoe & Rang E - D</span></div>
+              <div><strong>Fort</strong><span>Kanoto - Kanoe & Rang C - B</span></div>
+              <div><strong>Puissant</strong><span>Tsuchinoto - Tsuchinoe - Hinoto & Rang A - A+ - S</span></div>
+              <div><strong>Tres Puissant</strong><span>Hinoe - Kinoto & Rang S+ - Z</span></div>
+              <div><strong>Dangereux</strong><span>Kinoe & Lune Inferieure</span></div>
+              <div><strong>Tres Dangereux</strong><span>Pilier & Lune Superieure</span></div>
+              <div><strong>Menace Extreme</strong><span>Lune Superieure 1 - Muzan</span></div>
+            </div>
+
+            <p>Lors des captures de points ou diverses scenes, vous pouvez etre confronte a une personne dotee d'une puissance superieure a la votre.</p>
+            <p>Afin de respecter le FearRP, voici quelques regles permettant de savoir quand rebrousser chemin ou quand attaquer.</p>
+            <p>Seuls les bas rangs doivent respecter ces equivalences. Les hauts-grades peuvent attaquer a leurs risques et perils des plus hauts-grades qu'eux.</p>
+
+            <div class="fear-rules">
+              <div><span>2 Faibles</span><strong>1 Fort</strong></div>
+              <div><span>2 Forts</span><strong>1 Puissant</strong></div>
+              <div><span>2 Puissants</span><strong>1 Tres Puissant</strong></div>
+              <div><span>2 Tres Puissants</span><strong>1 Dangereux</strong></div>
+              <div><span>2 Dangereux</span><strong>1 Tres Dangereux</strong></div>
+            </div>
+
+            <p><strong>Menace Extreme</strong> est consideree comme le grade le plus haut dans la hierarchie demoniaque. Vous devez donc forcement fuir si vous en croisez une durant votre RP.</p>
+          </div>
+
+          <div class="fear-board" aria-label="Guide FearRP par grade">
+            <div class="fear-board-head">
+              <span>Guide de decision</span>
+              <h4>Que faire face a plus fort ?</h4>
+              <p>Chaque carte indique les reactions a jouer quand ton personnage rencontre un grade superieur.</p>
+            </div>
+
+            <div class="fear-card-grid">
+              <section class="fear-card">
+                <h5><span class="rank-dot low"></span>Faible</h5>
+                <p>Face a Fort : <strong>Mefiance</strong></p>
+                <p>Face a Puissant ou Tres Puissant : <strong>Retraite</strong></p>
+                <p>Face a Dangereux ou Tres Dangereux : <strong>Fuite</strong></p>
+                <p>Face a Menace Extreme : <strong>Immobilisation</strong></p>
+              </section>
+
+              <section class="fear-card">
+                <h5><span class="rank-dot mid"></span>Fort</h5>
+                <p>Face a Puissant : <strong>Mefiance</strong></p>
+                <p>Face a Tres Puissant : <strong>Retraite</strong></p>
+                <p>Face a Dangereux ou Tres Dangereux : <strong>Fuite</strong></p>
+                <p>Face a Menace Extreme : <strong>Immobilisation</strong></p>
+              </section>
+
+              <section class="fear-card">
+                <h5><span class="rank-dot strong"></span>Puissant</h5>
+                <p>Face a Tres Puissant : <strong>Mefiance</strong></p>
+                <p>Face a Dangereux : <strong>Retraite</strong></p>
+                <p>Face a Tres Dangereux : <strong>Fuite</strong></p>
+                <p>Face a Menace Extreme : <strong>Immobilisation</strong></p>
+              </section>
+
+              <section class="fear-card">
+                <h5><span class="rank-dot very-strong"></span>Tres Puissant</h5>
+                <p>Face a Dangereux : <strong>Mefiance</strong></p>
+                <p>Face a Tres Dangereux : <strong>Retraite</strong></p>
+                <p>Face a Menace Extreme : <strong>Immobilisation</strong></p>
+              </section>
+
+              <section class="fear-card">
+                <h5><span class="rank-dot danger"></span>Dangereux</h5>
+                <p>Face a Tres Dangereux : <strong>Mefiance</strong></p>
+                <p>Face a Menace Extreme : <strong>Immobilisation</strong></p>
+              </section>
+
+              <section class="fear-card">
+                <h5><span class="rank-dot deadly"></span>Tres Dangereux</h5>
+                <p>Face a Menace Extreme : <strong>Immobilisation</strong></p>
+              </section>
+
+              <section class="fear-card extreme">
+                <h5><span class="rank-dot extreme"></span>Menace Extreme</h5>
+                <p>La Menace Extreme ne craint personne. Sa seule presence impose la fuite, le silence ou la soumission.</p>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <article class="wiki-article" id="wiki-capture" data-wiki-page>
+          <h3>Capture de points</h3>
+          <div class="capture-rules">
+            <section>
+              <h4>Effectifs requis</h4>
+              <p>Du grade <strong>Mizunoto / Rang E</strong> a <strong>Hinoto / Rang S</strong>, vous devez etre minimum deux pour capturer un point.</p>
+              <p>A partir du grade <strong>Hinoe / Rang S+</strong>, vous pouvez capturer un point seul.</p>
+              <p>Les patrouilles sont limitees a <strong>5 personnes</strong>.</p>
+            </section>
+
+            <section>
+              <h4>Fortification</h4>
+              <p>Il est autorise de fortifier un point deja possede avec l'accord d'un staff afin de le rendre plus difficile a capturer.</p>
+              <p>Vous devez cependant toujours laisser un moyen d'y acceder.</p>
+            </section>
+
+            <section>
+              <h4>Restrictions</h4>
+              <p>Il est interdit de proceder a la capture des zones pendant la periode de jour.</p>
+              <p>Il est impossible de capturer un territoire sans avoir pris tous les drapeaux de la zone.</p>
+            </section>
+
+            <section class="capture-example">
+              <h4>Exemple : Capitale</h4>
+              <p>Pour capturer la zone complete de la Capitale, il faut prendre tous ses drapeaux :</p>
+              <ul>
+                <li>Chemin de fer</li>
+                <li>Pavillon fleuri</li>
+                <li>Avant-poste Capitale</li>
+                <li>Quartier des pecheurs</li>
+              </ul>
+            </section>
+
+            <section>
+              <h4>Passes d'attaque</h4>
+              <p>Apres avoir capture toutes les zones completes, avec preuve via <code>/map</code>, les THG peuvent obtenir des passes d'attaque contre le QG adverse.</p>
+              <p>Si l'attaque echoue, le camp adverse peut choisir <strong>2 personnes tombees au combat</strong> et decider de leur sort.</p>
+              <p>Les passes d'attaque se reinitialisent tous les mois.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="wiki-article" id="wiki-commandes" data-wiki-page>
+          <h3>Commandes utiles</h3>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Commande</th>
+                  <th>Utilisation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>!menu</code></td>
+                  <td>Ouvre le menu principal du serveur.</td>
+                </tr>
+                <tr>
+                  <td><code>/me</code></td>
+                  <td>Decrit une action roleplay.</td>
+                </tr>
+                <tr>
+                  <td><code>/na</code></td>
+                  <td>Narration.</td>
+                </tr>
+                <tr>
+                  <td><code>/demon</code></td>
+                  <td>Telepathie des demons pour ecrire a toute la faction demon.</td>
+                </tr>
+                <tr>
+                  <td><code>/pourf</code></td>
+                  <td>Corbeau pourfendeur pour ecrire a toute la faction pourfendeur.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="wiki-article" id="wiki-metiers" data-wiki-page>
+          <h3>Métiers et factions</h3>
+          <p class="wiki-note">Liste des 234 métiers présents sur le serveur, classés par catégorie. Clique sur une catégorie pour la déplier.</p>
+          <details class="job-cat" style="--c:rgb(9,228,231)">
+            <summary><i></i>Staff<span>1</span></summary>
+            <div class="chips"><span>Job Staff</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(237,158,0)">
+            <summary><i></i>Citoyens<span>1</span></summary>
+            <div class="chips"><span>Villageois</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(153,19,19)">
+            <summary><i></i>Aspirant/Jeune Demon<span>2</span></summary>
+            <div class="chips"><span>Aspirant</span><span>Jeune Demon</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(9,228,231)">
+            <summary><i></i>Pourfendeurs - Souffle de l'Eau<span>11</span></summary>
+            <div class="chips"><span>Mizunoto de l'Eau</span><span>Mizunoe de l'Eau</span><span>Kanoto de l'Eau</span><span>Kanoe de l'Eau</span><span>Tsuchinoto de l'Eau</span><span>Tsuchinoe de l'Eau</span><span>Hinoto de l'Eau</span><span>Hinoe de l'Eau</span><span>Kinoto de l'Eau</span><span>Kinoe de l'Eau</span><span>Pilier de l'Eau</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(235,73,52)">
+            <summary><i></i>Pourfendeurs - Souffle de la Flamme<span>11</span></summary>
+            <div class="chips"><span>Mizunoto de la Flamme</span><span>Mizunoe de la Flamme</span><span>Kanoto de la Flamme</span><span>Kanoe de la Flamme</span><span>Tsuchinoto de la Flamme</span><span>Tsuchinoe de la Flamme</span><span>Hinoto de la Flamme</span><span>Hinoe de la Flamme</span><span>Kinoto de la Flamme</span><span>Kinoe de la Flamme</span><span>Pilier de la Flamme</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(170,6,199)">
+            <summary><i></i>Pourfendeurs - Souffle de la Fleur<span>11</span></summary>
+            <div class="chips"><span>Mizunoto de la Fleur</span><span>Mizunoe de la Fleur</span><span>Kanoto de la Fleur</span><span>Kanoe de la Fleur</span><span>Tsuchinoto de la Fleur</span><span>Tsuchinoe de la Fleur</span><span>Hinoto de la Fleur</span><span>Hinoe de la Fleur</span><span>Kinoto de la Fleur</span><span>Kinoe de la Fleur</span><span>Pilier de la Fleur</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(235,204,7)">
+            <summary><i></i>Pourfendeurs - Souffle de la Foudre<span>11</span></summary>
+            <div class="chips"><span>Mizunoto de la Foudre</span><span>Mizunoe de la Foudre</span><span>Kanoto de la Foudre</span><span>Kanoe de la Foudre</span><span>Tsuchinoto de la Foudre</span><span>Tsuchinoe de la Foudre</span><span>Hinoto de la Foudre</span><span>Hinoe de la Foudre</span><span>Kinoto de la Foudre</span><span>Kinoe de la Foudre</span><span>Pilier de la Foudre</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(5,163,68)">
+            <summary><i></i>Pourfendeurs - Souffle de la Bete<span>11</span></summary>
+            <div class="chips"><span>Mizunoto de la Bete</span><span>Mizunoe du Bete</span><span>Kanoto de la Bete</span><span>Kanoe de la Bete</span><span>Tsuchinoto de la Bete</span><span>Tsuchinoe de la Bete</span><span>Hinoto de la Bete</span><span>Hinoe de la Bete</span><span>Kinoto de la Bete</span><span>Kinoe de la Bete</span><span>Pilier de la Bete</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(235,204,7)">
+            <summary><i></i>Pourfendeurs - Souffle du Son<span>11</span></summary>
+            <div class="chips"><span>Mizunoto du Son</span><span>Mizunoe du Son</span><span>Kanoto du Son</span><span>Kanoe du Son</span><span>Tsuchinoto du Son</span><span>Tsuchinoe du Son</span><span>Hinoto du Son</span><span>Hinoe du Son</span><span>Kinoto du Son</span><span>Kinoe du Son</span><span>Pilier du Son</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(120,210,170)">
+            <summary><i></i>Pourfendeurs - Souffle du Vent<span>11</span></summary>
+            <div class="chips"><span>Mizunoto du Vent</span><span>Mizunoe du Vent</span><span>Kanoto du Vent</span><span>Kanoe du Vent</span><span>Tsuchinoto du Vent</span><span>Tsuchinoe du Vent</span><span>Hinoto du Vent</span><span>Hinoe du Vent</span><span>Kinoto du Vent</span><span>Kinoe du Vent</span><span>Pilier du Vent</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(127,95,0)">
+            <summary><i></i>Pourfendeurs - Souffle de l'Amour<span>11</span></summary>
+            <div class="chips"><span>Mizunoto de l'Amour</span><span>Mizunoe de l'Amour</span><span>Kanoto de l'Amour</span><span>Kanoe de l'Amour</span><span>Tsuchinoto de l'Amour</span><span>Tsuchinoe de l'Amour</span><span>Hinoto de l'Amour</span><span>Hinoe de l'Amour</span><span>Kinoto de l'Amour</span><span>Kinoe de l'Amour</span><span>Pilier de l'Amour</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(9,228,231)">
+            <summary><i></i>Maitre<span>3</span></summary>
+            <div class="chips"><span>Maitre Pourf</span><span>Heritier</span><span>Conseiller du Maitre</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(255,0,0)">
+            <summary><i></i>Demons - Pouvoir sanguinaire de la Flamme Rose<span>9</span></summary>
+            <div class="chips"><span>Demon de rang E Flamme Rose</span><span>Demon de rang D Flamme Rose</span><span>Demon de rang C Flamme Rose</span><span>Demon de rang B Flamme Rose</span><span>Demon de rang A Flamme Rose</span><span>Demon de rang A+ Flamme Rose</span><span>Demon de rang S Flamme Rose</span><span>Demon de rang S+ Flamme Rose</span><span>Demon de rang Z Flamme Rose</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(255,0,0)">
+            <summary><i></i>Demons - Pouvoir sanguinaire du Ballon<span>9</span></summary>
+            <div class="chips"><span>Demon de rang E Ballon</span><span>Demon de rang D Ballon</span><span>Demon de rang C Ballon</span><span>Demon de rang B Ballon</span><span>Demon de rang A Ballon</span><span>Demon de rang A+ Ballon</span><span>Demon de rang S Ballon</span><span>Demon de rang S+ Ballon</span><span>Demon de rang Z Ballon</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(255,0,0)">
+            <summary><i></i>Demons - Pouvoir sanguinaire de la Fleche<span>9</span></summary>
+            <div class="chips"><span>Demon de rang E Fleche</span><span>Demon de rang D Fleche</span><span>Demon de rang C Fleche</span><span>Demon de rang B Fleche</span><span>Demon de rang A Fleche</span><span>Demon de rang A+ Fleche</span><span>Demon de rang S Fleche</span><span>Demon de rang S+ Fleche</span><span>Demon de rang Z Fleche</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(255,0,0)">
+            <summary><i></i>Demons - Pouvoir sanguinaire du Fil<span>9</span></summary>
+            <div class="chips"><span>Demon de rang E Fil</span><span>Demon de rang D Fil</span><span>Demon de rang C Fil</span><span>Demon de rang B Fil</span><span>Demon de rang A Fil</span><span>Demon de rang A+ Fil</span><span>Demon de rang S Fil</span><span>Demon de rang S+ Fil</span><span>Demon de rang Z Fil</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(255,0,0)">
+            <summary><i></i>Demons - Pouvoir sanguinaire du Soryu<span>9</span></summary>
+            <div class="chips"><span>Demon de rang E Soryu</span><span>Demon de rang D Soryu</span><span>Demon de rang C Soryu</span><span>Demon de rang B Soryu</span><span>Demon de rang A Soryu</span><span>Demon de rang A+ Soryu</span><span>Demon de rang S Soryu</span><span>Demon de rang S+ Soryu</span><span>Demon de rang Z Soryu</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(255,0,0)">
+            <summary><i></i>Lune Inferieure<span>41</span></summary>
+            <div class="chips"><span>Lune Inferieure 6 Flamme Rose</span><span>Lune Inferieure 5 Flamme Rose</span><span>Lune Inferieure 4 Flamme Rose</span><span>Lune Inferieure 3 Flamme Rose</span><span>Lune Inferieure 2 Flamme Rose</span><span>Lune Inferieure 1 Flamme Rose</span><span>Lune Inferieure 6 Ballon</span><span>Lune Inferieure 5 Ballon</span><span>Lune Inferieure 4 Ballon</span><span>Lune Inferieure 3 Ballon</span><span>Lune Inferieure 2 Ballon</span><span>Lune Inferieure 1 Ballon</span><span>Lune Inferieure 6 Fleche</span><span>Lune Inferieure 5 Fleche</span><span>Lune Inferieure 4 Fleche</span><span>Lune Inferieure 3 Fleche</span><span>Lune Inferieure 2 Fleche</span><span>Lune Inferieure 1 Fleche</span><span>Lune Inferieure 6 Fil</span><span>Lune Inferieure 5 Fil</span><span>Lune Inferieure 4 Fil</span><span>Lune Inferieure 3 Fil</span><span>Lune Inferieure 2 Fil</span><span>Lune Inferieure 1 Fil</span><span>Lune Inferieure 6 Soryu</span><span>Lune Inferieure 6 Sang</span><span>Lune Inferieure 5 Soryu</span><span>Lune Inferieure 5 Sang</span><span>Lune Inferieure 4 Soryu</span><span>Lune Inferieure 4 Sang</span><span>Lune Inferieure 3 Soryu</span><span>Lune Inferieure 3 Sang</span><span>Lune Inferieure 2 Soryu</span><span>Lune Inferieure 2 Sang</span><span>Lune Inferieure 1 Soryu</span><span>Lune Inferieure 1 Sang</span><span>Lune Inferieure 5</span><span>Lune Inferieure 4</span><span>Lune Inferieure 3</span><span>Lune Inferieure 2</span><span>Lune Inferieure 1</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(255,0,0)">
+            <summary><i></i>Lune Superieure<span>43</span></summary>
+            <div class="chips"><span>Lune Superieure 6 Flamme Rose</span><span>Lune Superieure 5 Flamme Rose</span><span>Lune Superieure 4 Flamme Rose</span><span>Lune Superieure 3 Flamme Rose</span><span>Lune Superieure 2 Flamme Rose</span><span>Lune Superieure 1 Flamme Rose</span><span>Lune Superieure 6 Ballon</span><span>Lune Superieure 5 Ballon</span><span>Lune Superieure 4 Ballon</span><span>Lune Superieure 3 Ballon</span><span>Lune Superieure 2 Ballon</span><span>Lune Superieure 1 Ballon</span><span>Lune Superieure 6 Fleche</span><span>Lune Superieure 5 Fleche</span><span>Lune Superieure 4 Fleche</span><span>Lune Superieure 3 Fleche</span><span>Lune Superieure 2 Fleche</span><span>Lune Superieure 1 Fleche</span><span>Lune Superieure 6 Fil</span><span>Lune Superieure 5 Fil</span><span>Lune Superieure 4 Fil</span><span>Lune Superieure 3 Fil</span><span>Lune Superieure 2 Fil</span><span>Lune Superieure 1 Fil</span><span>Lune Superieure 6 Soryu</span><span>Lune Superieure 6 Sang</span><span>Lune Superieure 5 Soryu</span><span>Lune Superieure 5 Sang</span><span>Lune Superieure 4 Soryu</span><span>Lune Superieure 4 Sang</span><span>Lune Superieure 3 Soryu</span><span>Lune Superieure 3 Sang</span><span>Lune Superieure 2 Soryu</span><span>Lune Superieure 2 Sang</span><span>Lune Superieure 1 Soryu</span><span>Lune Superieure 1 Sang</span><span>Nakime</span><span>Lune Superieure 6</span><span>Lune Superieure 5</span><span>Lune Superieure 4</span><span>Lune Superieure 3</span><span>Lune Superieure 2</span><span>Lune Superieure 1</span></div>
+          </details>
+          <details class="job-cat" style="--c:rgb(255,0,0)">
+            <summary><i></i>Demon Originel<span>1</span></summary>
+            <div class="chips"><span>Muzan</span></div>
+          </details>
+        </article>
+
+        <article class="wiki-article" id="wiki-items" data-wiki-page>
+          <h3>Items</h3>
+          <div class="items-grid">
+            <article>
+              <h4>Katanas</h4>
+              <p>Ajoute ici les armes, conditions d'obtention et restrictions d'utilisation.</p>
+            </article>
+            <article>
+              <h4>Reliques</h4>
+              <p>Ajoute ici les objets rares, effets et règles de récupération.</p>
+            </article>
+            <article>
+              <h4>Consommables</h4>
+              <p>Ajoute ici les soins, bonus temporaires et objets utilisables.</p>
+            </article>
+          </div>
+        </article>
+
+        <article class="wiki-article" id="wiki-lore" data-wiki-page>
+          <h3>Lore</h3>
+          <div class="lore-content">
+            <p>Plusieurs decennies se sont ecoulees depuis la fin de la grande guerre contre les demons.</p>
+            <p>Les noms des anciens Piliers, des Lunes Superieures et des Lunes Inferieures appartiennent desormais a l'histoire. Pour certains, ils sont des heros. Pour d'autres, ils ne sont que des legendes racontees dans les livres, des recits anciens transmis par les survivants d'une epoque violente.</p>
+            <p>Le monde a change.</p>
+            <p>Les villages ont ete reconstruits, les routes sont devenues plus sures, et la peur de la nuit a peu a peu disparu du coeur des hommes. Les enfants grandissent sans connaitre les horreurs qui se cachaient autrefois dans l'obscurite. Les sabres nichirin, les souffles et les combats contre les demons sont devenus des souvenirs lointains.</p>
+            <p>Pendant longtemps, l'humanite a cru que cette paix durerait eternellement.</p>
+            <p>Mais aucune paix ne reste intacte pour toujours.</p>
+            <p>Depuis quelque temps, des evenements etranges se produisent aux quatre coins du pays. Des voyageurs disparaissent sans laisser de traces. Des villages isoles sont retrouves silencieux au lever du jour. Des rumeurs parlent de silhouettes apercues sous la lune, de cris entendus dans les forets, et de corps marques par des blessures que personne ne sait expliquer.</p>
+            <p>Au debut, personne ne veut y croire.</p>
+            <p>Les demons ne devraient plus exister.</p>
+            <p>Pourtant, la nuit semble de nouveau respirer.</p>
+            <p>Ce mal n'est pas exactement celui du passe. Il ne porte plus le meme visage, ne suit plus les memes regles, et ne semble pas venir de l'ancienne ere. Quelque chose de nouveau s'est eveille dans l'ombre, quelque chose que meme les archives des anciens Pourfendeurs ne parviennent pas a expliquer.</p>
+            <p>Le monde entre alors dans une periode d'incertitude.</p>
+            <p>Les anciennes legendes ne suffisent plus a proteger les vivants. Les heros d'autrefois ne sont plus la. Les noms graves dans l'histoire ne peuvent pas lever leurs lames une seconde fois.</p>
+            <p>Une nouvelle generation voit donc le jour.</p>
+            <p>Elle n'a pas connu les batailles du passe, mais elle devra affronter les tenebres du present. Elle porte sur ses epaules l'heritage d'un monde qui croyait avoir gagne, sans savoir que l'obscurite n'avait fait que patienter.</p>
+            <p>Cette epoque n'est plus celle de Tanjiro Kamado, des anciens Piliers ou des Douze Lunes.</p>
+            <p>C'est une nouvelle ere.</p>
+            <p>Une ere ou les souvenirs deviennent des avertissements.<br>Une ere ou la paix commence a se fissurer.<br>Une ere ou chacun devra choisir ce qu'il laissera derriere lui.</p>
+            <p>Car lorsque la nuit revient, ce ne sont pas les legendes qui sauvent le monde.</p>
+            <p><strong>Ce sont ceux qui osent se lever.</strong></p>
+          </div>
+        </article>
+
+        <article class="wiki-article" id="wiki-aide" data-wiki-page>
+          <h3>Besoin d'aide</h3>
+          <div>
+            <p>En cas de probleme, rejoins le Discord Hokai et ouvre un ticket avec une description claire de ta demande.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><img class="brand-logo" src="assets/hokai-logo-clair.png" alt="HOKAI"></a>
+          <p>Serveur Garry's Mod roleplay inspiré de l'univers Demon Slayer.</p>
+        </div>
+        <div>
+          <h5>Jouer</h5>
+          <a href="comment-jouer.html">Comment jouer</a>
+          <a href="steam://connect/game02.octoheberg.fr:27019" data-launch-gmod>Rejoindre</a>
+          <a href="wiki.html#wiki-regles">Règlement</a>
+        </div>
+        <div>
+          <h5>Wiki</h5>
+          <a href="wiki.html#wiki-lexique">Lexique</a>
+          <a href="wiki.html#wiki-grades">Grades</a>
+          <a href="wiki.html#wiki-metiers">Métiers</a>
+        </div>
+        <div>
+          <h5>Communauté</h5>
+          <a href="https://discord.gg/cakvfVm4En" target="_blank" rel="noreferrer">Discord</a>
+          <a href="boutique.html">Boutique</a>
+          <a href="candidature.html">Candidature</a>
+          <a href="wiki.html#wiki-aide">Aide</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Hokai. Serveur de fans, non affilié aux ayants droit de Demon Slayer.</span>
+        <span>game02.octoheberg.fr:27019</span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

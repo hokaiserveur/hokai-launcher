@@ -1,0 +1,9 @@
+{
+  "serveur": { "hote": "game02.octoheberg.fr", "port": 27019 },
+  "discord": "https://discord.gg/cakvfVm4En",
+  "collectionSteam": "3726094044",
+
+  "github": { "proprietaire": "chocoaxe33", "depot": "hokai-launcher" },
+
+  "webhookCandidatures": ""
+}
