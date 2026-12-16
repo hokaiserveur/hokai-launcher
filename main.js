@@ -227,7 +227,7 @@ if (!app.isPackaged && process.env.HOKAI_APERCU) {
     await js(`entrer({ steamid: "76561198000000000", nom: "Choco", avatar: null })`);
     await pause(2500);
     await capture("02_accueil");
-    for (const p of ["boutique", "suivis", "reglement", "lore", "candidatures", "formulaire", "patchs", "tickets"]) { await js(`allerA("${p}")`); await capture("03_" + p); }
+    for (const p of ["suivis", "reglement", "lore", "candidatures", "formulaire", "patchs", "tickets"]) { await js(`allerA("${p}")`); await capture("03_" + p); }
     await js(`document.querySelector("[data-regle]").click()`); await capture("04_lecture_regle");
     await js(`allerA("accueil"); etatMaj = { etat: "disponible", version: "1.0.1" }; appliquerMaj(); toast("Mise à jour 1.0.1 disponible", "Une nouvelle version du launcher est prête.", "Mettre à jour", () => {})`);
     await capture("05_maj");

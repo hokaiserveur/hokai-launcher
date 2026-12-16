@@ -21,6 +21,14 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Remise a zero des releases (uniquement si le fichier .github/remise_a_zero existe)
+        if: hashFiles('.github/remise_a_zero') != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].id'); do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"; done
+          for t in $(gh api "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name'); do git push origin --delete "refs/tags/$t" || true; done
       - name: Release de la version (vX.Y.Z d'apres package.json), creee avant la compilation
         shell: bash
         env:
