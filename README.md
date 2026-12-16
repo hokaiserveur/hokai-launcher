@@ -21,7 +21,11 @@ Code source du launcher (Electron 37), récupéré à l'identique de la version 
 npm install        # une seule fois
 npm start          # lancer le launcher en mode dev
 npm run build      # créer l'installateur dans dist/
-npm run release    # créer l'installateur et le publier en release GitHub (GH_TOKEN requis)
+npm run release    # (en local) créer et publier, GH_TOKEN requis
+```
+
+Publication automatique : pousser sur la branche `release` (GitHub Actions compile sous Windows et publie la release).
+```
 ```
 
 - `main.js` : fenêtre, connexion Steam (OpenID), état du serveur (gamedig), candidatures, actus, mises à jour automatiques (electron-updater).

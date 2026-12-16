@@ -1,11 +1,12 @@
 # Compile le launcher sous Windows et publie l'installateur dans une release GitHub.
-# Se lance quand on pousse un tag vX.Y.Z (le tag doit correspondre a "version" dans package.json),
-# ou a la main depuis l'onglet Actions.
+# Se lance quand on pousse sur la branche "release" (ou a la main depuis l'onglet Actions).
+# La release et son tag vX.Y.Z sont crees d'apres "version" dans package.json :
+# pour une nouvelle version, changer la version, puis pousser main sur release.
 name: Release du launcher
 
 on:
   push:
-    tags: ["v*"]
+    branches: [release]
   workflow_dispatch:
 
 permissions:
