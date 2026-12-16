@@ -192,8 +192,6 @@ const REGLES = [
 
 const LORES = [
   { titre: "L'histoire", c: "#c7a6ff", k: "史", wiki: "wiki-lore" },
-  { titre: "Pourfendeurs", c: "#7fb0ff", k: "刃", html: `<h3>Pourfendeurs</h3><p>Formés à l'un des huit Souffles, ils protègent les villages et traquent ce qui se cache la nuit. Gravis les rangs jusqu'au titre de Pilier.</p><h4>Les grades</h4><p>Aspirant · Mizunoto · Kanoto · Tsuchinoto · Hinoto · Hinoe · Kinoe · Pilier</p>` },
-  { titre: "Démons", c: "#ff5a6e", k: "鬼", html: `<h3>Démons</h3><p>Nés du sang, ils maîtrisent un pouvoir sanguinaire unique. Dévore, grandis, et peut-être qu'un jour une Lune te sera confiée.</p><h4>Les rangs</h4><p>Jeune démon · Rang E · Rang C · Rang A · Rang S · Rang Z · Lune Inférieure · Lune Supérieure</p>` },
   { titre: "Les Souffles", c: "#3fb6e8", k: "呼", html: `<h3>Les huit Souffles</h3><h4>Eau</h4><p>Fluide et adaptable, la voie la plus enseignée.</p><h4>Flamme</h4><p>Frontal, brûlant, sans retenue.</p><h4>Fleur</h4><p>Précis et gracieux, dérivé de l'Eau.</p><h4>Foudre</h4><p>Une seule frappe, plus vite que l'œil.</p><h4>Bête</h4><p>Instinctif, sauvage, imprévisible.</p><h4>Son</h4><p>Le rythme et l'explosion au service de la lame.</p><h4>Vent</h4><p>Tranchant et violent comme une rafale.</p><h4>Amour</h4><p>Souple, rapide, déroutant.</p>` },
   { titre: "Pouvoirs sanguinaires", c: "#b3001b", k: "血", html: `<h3>Pouvoirs sanguinaires</h3><h4>Flamme Rose</h4><p>Un feu qui ne réchauffe personne.</p><h4>Ballon</h4><p>Des projectiles qui ne s'arrêtent jamais.</p><h4>Flèche</h4><p>Contrôler les directions, piéger l'ennemi.</p><h4>Fil</h4><p>Des fils plus tranchants que l'acier.</p><h4>Soryu</h4><p>La puissance d'un dragon.</p><h4>Sang</h4><p>Le sang lui-même devient une arme.</p>` },
 ];
