@@ -26,6 +26,6 @@
     "files": ["main.js", "preload.js", "config.json", "renderer/**", "contenu/**", "build/icon.png", "package.json"],
     "win": { "target": "nsis", "icon": "build/icon.png" },
     "nsis": { "artifactName": "HOKAI-Launcher-Setup-${version}.${ext}" },
-    "publish": [{ "provider": "github", "owner": "chocoaxe33", "repo": "hokai-launcher", "releaseType": "release" }]
+    "publish": [{ "provider": "github", "owner": "hokaiserveur", "repo": "hokai-launcher", "releaseType": "release" }]
   }
 }
