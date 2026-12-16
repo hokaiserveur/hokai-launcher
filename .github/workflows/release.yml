@@ -1,0 +1,25 @@
+# Compile le launcher sous Windows et publie l'installateur dans une release GitHub.
+# Se lance quand on pousse un tag vX.Y.Z (le tag doit correspondre a "version" dans package.json),
+# ou a la main depuis l'onglet Actions.
+name: Release du launcher
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
