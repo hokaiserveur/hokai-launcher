@@ -21,15 +21,28 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Tag de la version (vX.Y.Z d'apres package.json)
+      - name: Release de la version (vX.Y.Z d'apres package.json), creee avant la compilation
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           V="v$(node -p "require('./package.json').version")"
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          if ! git ls-remote --exit-code --tags origin "refs/tags/$V" >/dev/null; then
-            git tag "$V" && git push origin "$V"
-          fi
+          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --title "HOKAI Launcher ${V#v}" --notes "Mise a jour du launcher HOKAI." --target "$GITHUB_SHA"
       - run: npx electron-builder --win --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Nettoyage des releases en double (garde celle qui contient l'installateur)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" > rel.json
+          node -e '
+            const r = require("./rel.json"); const par = {};
+            for (const x of r) (par[x.tag_name] ||= []).push(x);
+            for (const [t, l] of Object.entries(par)) {
+              if (l.length < 2) continue;
+              const garde = l.find(x => x.assets.some(a => a.name.endsWith(".exe"))) || l[0];
+              for (const x of l) if (x.id !== garde.id) console.log(x.id);
+            }' > doublons.txt
+          while read id; do [ -n "$id" ] && gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"; done < doublons.txt
