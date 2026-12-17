@@ -1,7 +1,7 @@
 {
   "name": "hokai-launcher",
   "productName": "HOKAI Launcher",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Launcher du serveur Garry's Mod HOKAI",
   "author": "HOKAI",
   "main": "main.js",
@@ -46,7 +46,7 @@
       {
         "provider": "github",
         "owner": "hokaiserveur",
-        "repo": "hokai-launcher",
+        "repo": "launcher",
         "releaseType": "release"
       }
     ]

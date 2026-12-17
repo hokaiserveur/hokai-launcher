@@ -3,7 +3,7 @@
 Launcher officiel du serveur Garry's Mod **HOKAI**.
 
 ## Télécharger
-➡️ [Dernière version](https://github.com/hokaiserveur/hokai-launcher/releases/latest) : télécharge `HOKAI-Launcher-Setup-x.y.z.exe` et lance-le.
+➡️ [Dernière version](https://github.com/hokaiserveur/launcher/releases/latest) : télécharge `HOKAI-Launcher-Setup-x.y.z.exe` et lance-le.
 
 Windows peut afficher « Windows a protégé votre ordinateur » : clique sur **Informations complémentaires** puis **Exécuter quand même**.
 
@@ -14,6 +14,8 @@ Le launcher se met à jour tout seul.
 
 ---
 ## Développement
+
+Ce dépôt (code source) est **privé**. Les installateurs et les actus (`contenu/actus.json`) sont publiés dans le dépôt public **hokaiserveur/launcher**.
 
 Code source du launcher (Electron 45), récupéré à l'identique de la version 1.0.0.
 

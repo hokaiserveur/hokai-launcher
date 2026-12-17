@@ -1,4 +1,6 @@
-# Compile le launcher sous Windows et publie l'installateur dans une release GitHub.
+# Compile le launcher sous Windows et publie l'installateur dans le depot PUBLIC hokaiserveur/launcher
+# (ce depot-ci, avec le code, reste prive). Secret requis : RELEASE_TOKEN (jeton GitHub avec
+# Contents: Read and write sur hokaiserveur/launcher uniquement).
 # Se lance quand on pousse sur la branche "release" (ou a la main depuis l'onglet Actions).
 # La release et son tag vX.Y.Z sont crees d'apres "version" dans package.json :
 # pour une nouvelle version, changer la version, puis pousser main sur release.
@@ -32,25 +34,19 @@ jobs:
           Stop-Process -Id $p.Id -Force
           Get-Process | Where-Object { $_.Path -like "*win-unpacked*" } | Stop-Process -Force -ErrorAction SilentlyContinue
           Write-Host "Demarrage OK"
-      - name: Remise a zero des releases (uniquement si le fichier .github/remise_a_zero existe)
-        if: hashFiles('.github/remise_a_zero') != ''
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].id'); do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"; done
-          for t in $(gh api "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name'); do git push origin --delete "refs/tags/$t" || true; done
       - name: Release de la version (vX.Y.Z d'apres package.json), creee apres le test
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          GH_REPO: hokaiserveur/launcher
         run: |
           V="v$(node -p "require('./package.json').version")"
-          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --title "HOKAI Launcher ${V#v}" --notes "Mise a jour du launcher HOKAI." --target "$GITHUB_SHA"
+          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --title "HOKAI Launcher ${V#v}" --notes "Mise a jour du launcher HOKAI."
       - name: Publication dans la release
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          GH_REPO: hokaiserveur/launcher
         run: |
           V="v$(node -p "require('./package.json').version")"
           cd dist
@@ -58,9 +54,10 @@ jobs:
       - name: Nettoyage des releases en double (garde celle qui contient l'installateur)
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          GH_REPO: hokaiserveur/launcher
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" > rel.json
+          gh api "repos/$GH_REPO/releases?per_page=100" > rel.json
           node -e '
             const r = require("./rel.json"); const par = {};
             for (const x of r) (par[x.tag_name] ||= []).push(x);
@@ -69,4 +66,4 @@ jobs:
               const garde = l.find(x => x.assets.some(a => a.name.endsWith(".exe"))) || l[0];
               for (const x of l) if (x.id !== garde.id) console.log(x.id);
             }' > doublons.txt
-          while read id; do [ -n "$id" ] && gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"; done < doublons.txt
+          while read id; do [ -n "$id" ] && gh api -X DELETE "repos/$GH_REPO/releases/$id"; done < doublons.txt
