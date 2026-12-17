@@ -53,7 +53,14 @@ ipcMain.handle("config", () => ({
   candidaturesActives: !!CONFIG.webhookCandidatures, version: app.getVersion(),
 }));
 ipcMain.on("ouvrir", (_, url) => ouvrirExterne(url));
-ipcMain.on("jouer", () => shell.openExternal(`steam://connect/${CONFIG.serveur.hote}:${CONFIG.serveur.port}`));
+// Steam n'accepte qu'une adresse IP dans steam://connect : on resout d'abord le nom du serveur
+ipcMain.on("jouer", async () => {
+  let hote = CONFIG.serveur.hote;
+  if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(hote)) {
+    try { hote = (await require("dns").promises.lookup(hote, { family: 4 })).address; } catch {}
+  }
+  shell.openExternal(`steam://connect/${hote}:${CONFIG.serveur.port}`);
+});
 
 // ------------------------------------------------------------------ session (se souvenir)
 ipcMain.handle("session:lire", () => {
